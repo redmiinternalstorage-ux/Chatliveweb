@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chat System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="chat-container">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <div class="sidebar-header">
+                <h2>💬 Chats</h2>
+                <button id="logoutBtn" class="btn-icon" title="Logout">🚪</button>
+            </div>
+            
+            <div class="search-box">
+                <input type="text" id="searchUsers" placeholder="Search users...">
+            </div>
+            
+            <div class="user-actions">
+                <button id="myProfileBtn" class="btn btn-secondary">My Profile</button>
+                <button id="userSettingsBtn" class="btn btn-secondary">⚙️ Settings</button>
+                <button id="adminPanelBtn" class="btn btn-admin" style="display: none;">Admin Panel</button>
+            </div>
+            
+            <div id="usersList" class="users-list"></div>
+        </div>
+        
+        <!-- Chat Area -->
+        <div class="chat-area">
+            <div class="welcome-screen">
+                <h2>Welcome to Chat System</h2>
+                <p>Select a user to start chatting</p>
+            </div>
+            
+            <div id="chatWindow" class="chat-window" style="display: none;">
+                <div class="chat-header">
+                    <div class="chat-user-info">
+                        <h3 id="chatUsername"></h3>
+                        <span id="chatUserStatus" class="status"></span>
+                    </div>
+                    <div class="chat-header-actions">
+                        <button id="blockUserBtn" class="btn-icon" title="Block User" style="display: none;">🚫</button>
+                        <button id="viewProfileBtn" class="btn-icon" title="View Profile">👤</button>
+                    </div>
+                </div>
+                
+                <div id="messagesContainer" class="messages-container"></div>
+                
+                <div class="message-input">
+                    <!-- Attachment buttons -->
+                    <div class="attachment-buttons">
+                        <button type="button" id="attachImageBtn" class="btn-icon" title="Send Photo">📷</button>
+                    </div>
+                    
+                    <!-- Hidden file inputs -->
+                    <input type="file" id="imageInput" accept="image/*" style="display: none;">
+                    
+                    <textarea id="messageText" placeholder="Type a message..." rows="1"></textarea>
+                    <button id="sendMessageBtn" class="btn btn-primary btn-send">➤</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Profile Modal -->
+    <div id="profileModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Profile</h2>
+            <div id="profileContent"></div>
+        </div>
+    </div>
+    
+    <!-- Settings Modal -->
+    <div id="settingsModal" class="modal">
+        <div class="modal-content" style="max-width: 600px;">
+            <span class="close" id="closeSettings">&times;</span>
+            <h2>⚙️ Settings</h2>
+            <div id="settingsContent">
+                <!-- Settings tabs will be loaded here -->
+            </div>
+        </div>
+    </div>
+    
+    <script src="chat.js"></script>
+    <script src="block_user.js"></script>
+</body>
+</html>
